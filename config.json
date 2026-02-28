@@ -1,0 +1,5 @@
+{
+    "api_base_url": "http://localhost:8000",
+    "api_timeout_seconds": 30,
+    "smoke_mode": false
+}

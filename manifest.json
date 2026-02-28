@@ -1,0 +1,8 @@
+{
+    "package": "card_generator",
+    "name": "Card Generator",
+    "mod": 0,
+    "min_point_version": 50,
+    "max_point_version": -1,
+    "conflicts": []
+}
