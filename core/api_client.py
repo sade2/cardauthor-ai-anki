@@ -56,7 +56,7 @@ def generate(
         MalformedResponseError: if the response body isn't valid JSON or
             doesn't match the expected schema.
     """
-    url = base_url.rstrip("/") + "/generate"
+    url = base_url.rstrip("/") + "/v1/generate"
     payload = json.dumps(request.to_dict()).encode("utf-8")
 
     req = urllib.request.Request(

@@ -145,7 +145,7 @@ def _build_cards(request: GenerateRequest) -> List[CardResult]:
         for i in range(limit):
             if i % 2 == 0:
                 q, a = next(basic_iter)
-                cards.append(BasicCard(type="basic", question=q, answer=a, tags=tags))
+                cards.append(BasicCard(type="basic", front=q, back=a, tags=tags))
             else:
                 sentence, deletions = next(cloze_iter)
                 cards.append(
@@ -158,7 +158,7 @@ def _build_cards(request: GenerateRequest) -> List[CardResult]:
                 )
     elif want_basic:
         for q, a in itertools.islice(itertools.cycle(_BASIC_POOL), limit):
-            cards.append(BasicCard(type="basic", question=q, answer=a, tags=tags))
+            cards.append(BasicCard(type="basic", front=q, back=a, tags=tags))
     elif want_cloze:
         for sentence, deletions in itertools.islice(itertools.cycle(_CLOZE_POOL), limit):
             cards.append(

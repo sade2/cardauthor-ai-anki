@@ -111,9 +111,9 @@ def build_basic_note(
     fields = _field_names(notetype)
 
     if len(fields) >= 1:
-        note[fields[0]] = card.question
+        note[fields[0]] = card.front
     if len(fields) >= 2:
-        note[fields[1]] = card.answer
+        note[fields[1]] = card.back
 
     note.tags = merge_tags(card.tags, extra_tags)
     return note

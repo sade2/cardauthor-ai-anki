@@ -106,10 +106,10 @@ class CardEditor(QFrame):
         if self.card.type == "basic":
             assert isinstance(self.card, BasicCard)
             self._front_edit = QTextEdit()
-            self._front_edit.setPlainText(self.card.question)
+            self._front_edit.setPlainText(self.card.front)
             self._front_edit.setFixedHeight(72)
             self._back_edit = QTextEdit()
-            self._back_edit.setPlainText(self.card.answer)
+            self._back_edit.setPlainText(self.card.back)
             self._back_edit.setFixedHeight(72)
             form.addRow("Front:", self._front_edit)
             form.addRow("Back:", self._back_edit)
@@ -136,7 +136,7 @@ class CardEditor(QFrame):
     def _summary_text(self) -> str:
         if self.card.type == "basic":
             assert isinstance(self.card, BasicCard)
-            text = self.card.question
+            text = self.card.front
         else:
             assert isinstance(self.card, ClozeCard)
             text = self.card.sentence
@@ -163,8 +163,8 @@ class CardEditor(QFrame):
             assert isinstance(self.card, BasicCard)
             return BasicCard(
                 type="basic",
-                question=self._front_edit.toPlainText().strip(),
-                answer=self._back_edit.toPlainText().strip(),
+                front=self._front_edit.toPlainText().strip(),
+                back=self._back_edit.toPlainText().strip(),
                 tags=tags,
             )
         else:

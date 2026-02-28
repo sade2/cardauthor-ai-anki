@@ -50,8 +50,8 @@ class ClozeCard:
 @dataclass
 class BasicCard:
     type: Literal["basic"]
-    question: str
-    answer: str
+    front: str
+    back: str
     tags: List[str]
 
 
@@ -65,8 +65,8 @@ def card_from_dict(data: dict) -> CardResult:
     if card_type == "basic":
         return BasicCard(
             type="basic",
-            question=data["question"],
-            answer=data["answer"],
+            front=data["front"],
+            back=data["back"],
             tags=data.get("tags", []),
         )
     elif card_type == "cloze":
