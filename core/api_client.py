@@ -10,12 +10,9 @@ from __future__ import annotations
 import json
 import urllib.error
 import urllib.request
-from typing import TYPE_CHECKING
+from typing import Dict, Optional
 
 from .models import GenerateRequest, ApiResponse, api_response_from_dict
-
-if TYPE_CHECKING:
-    pass
 
 
 # ---------------------------------------------------------------------------
@@ -46,6 +43,7 @@ def generate(
     base_url: str,
     request: GenerateRequest,
     timeout: int = 30,
+    extra_headers: Optional[Dict[str, str]] = None,
 ) -> ApiResponse:
     """
     POST the generation request to the backend and return a parsed ApiResponse.
@@ -59,10 +57,14 @@ def generate(
     url = base_url.rstrip("/") + "/v1/generate"
     payload = json.dumps(request.to_dict()).encode("utf-8")
 
+    headers: Dict[str, str] = {"Content-Type": "application/json", "Accept": "application/json"}
+    if extra_headers:
+        headers.update(extra_headers)
+
     req = urllib.request.Request(
         url,
         data=payload,
-        headers={"Content-Type": "application/json", "Accept": "application/json"},
+        headers=headers,
         method="POST",
     )
 

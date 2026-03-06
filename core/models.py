@@ -24,8 +24,15 @@ class GenerateRequest:
     tags: List[str] = field(default_factory=list)
     strict_mode: bool = True
 
+    # Optional Tier-3 fields — omitted from to_dict() when at their defaults
+    # so older backends that reject unknown keys continue to work.
+    language: str = "en"
+    style: Literal["concise", "detailed", "socratic"] = "concise"
+    focus_topics: List[str] = field(default_factory=list)
+    context: str = ""
+
     def to_dict(self) -> dict:
-        return {
+        d: dict = {
             "text": self.text,
             "card_types": self.card_types,
             "max_cards": self.max_cards,
@@ -33,6 +40,16 @@ class GenerateRequest:
             "tags": self.tags,
             "strict_mode": self.strict_mode,
         }
+        # Only include optional fields when they differ from defaults
+        if self.language and self.language != "en":
+            d["language"] = self.language
+        if self.style and self.style != "concise":
+            d["style"] = self.style
+        if self.focus_topics:
+            d["focus_topics"] = self.focus_topics
+        if self.context:
+            d["context"] = self.context
+        return d
 
 
 # ---------------------------------------------------------------------------
@@ -55,8 +72,24 @@ class BasicCard:
     tags: List[str]
 
 
-# Union type compatible with Python 3.8 (Anki's bundled Python may be older)
+@dataclass
+class EditedClozeCard:
+    """
+    Stand-in for a ClozeCard whose {{c1::...}} markup has already been
+    applied by the card editor (cloze_deletions are no longer needed).
+    Used exclusively by the review dialog after the user edits cloze text.
+    """
+    cloze_text: str
+    tags: List[str]
+    type: str = "cloze"
+
+
+# Union type for cards that come straight from the API
 CardResult = Union[ClozeCard, BasicCard]
+
+# Union type for cards as they exist in the review dialog
+# (may have been edited into an EditedClozeCard)
+ReviewCard = Union[ClozeCard, BasicCard, EditedClozeCard]
 
 
 def card_from_dict(data: dict) -> CardResult:

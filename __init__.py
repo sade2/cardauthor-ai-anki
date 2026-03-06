@@ -33,14 +33,9 @@ def _on_profile_loaded() -> None:
 
 
 def _open_config() -> None:
-    """Open the built-in JSON config editor."""
-    # The default Anki config editor is triggered automatically when no
-    # custom action is set. Here we override it so we can potentially
-    # show a custom settings dialog in a future phase.  For now, fall
-    # back to the default behaviour.
-    mw.addonManager.setConfigAction(__name__, None)  # reset to default
-    # Re-trigger the default config editor
-    mw.addonManager.onAddonConfig(__name__)
+    """Open the custom Settings dialog."""
+    from .ui.settings_dialog import SettingsDialog
+    SettingsDialog(mw).exec()
 
 
 gui_hooks.profile_did_open.append(_on_profile_loaded)
