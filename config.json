@@ -1,5 +1,16 @@
 {
+    "provider": "hosted",
     "api_base_url": "http://localhost:8000",
+    "api_key": "",
     "api_timeout_seconds": 30,
-    "smoke_mode": false
+    "local_base_url": "http://localhost:11434/v1",
+    "local_model": "llama3",
+    "local_timeout_seconds": 120,
+    "smoke_mode": false,
+    "default_max_cards": 10,
+    "default_difficulty": "standard",
+    "default_card_types": ["basic", "cloze"],
+    "last_used_deck": "",
+    "last_used_tab": 0,
+    "presets": []
 }
